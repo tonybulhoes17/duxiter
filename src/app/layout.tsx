@@ -1,7 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Suspense } from "react";
 import { headers } from "next/headers";
-import { Plus_Jakarta_Sans, Inter, JetBrains_Mono } from "next/font/google";
 import { getLocale, getMessages, getTranslations } from "next-intl/server";
 import { Providers } from "@/components/providers";
 import { AudioProvider } from "@/components/audio/audio-provider";
@@ -13,25 +12,6 @@ import { SiteFooter } from "@/components/nav/site-footer";
 import { MobileNav } from "@/components/nav/mobile-nav";
 import { getSessionUser } from "@/lib/auth";
 import "./globals.css";
-
-const display = Plus_Jakarta_Sans({
-  subsets: ["latin"],
-  weight: ["600", "700", "800"],
-  variable: "--font-display",
-  display: "swap",
-});
-const body = Inter({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  variable: "--font-body",
-  display: "swap",
-});
-const mono = JetBrains_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500"],
-  variable: "--font-mono",
-  display: "swap",
-});
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("brand");
@@ -74,9 +54,7 @@ export default async function RootLayout({
 
   return (
     <html lang={locale} suppressHydrationWarning>
-      <body
-        className={`${display.variable} ${body.variable} ${mono.variable} min-h-dvh antialiased`}
-      >
+      <body className="min-h-dvh antialiased">
         <Providers locale={locale} messages={messages}>
           <MetaPixel />
           <Suspense fallback={null}>
