@@ -11,8 +11,9 @@ export const config = {
      * Match all request paths except:
      * - _next/static, _next/image
      * - favicon, icons, manifest, service worker
-     * - files with an extension (images, fonts…)
+     * - iscas e rotas públicas
+     * - files with an extension (images, fonts, downloads…)
      */
-    "/((?!_next/static|_next/image|favicon.ico|manifest.json|sw.js|workbox-|icons/|assets/|.*\\.(?:svg|png|jpg|jpeg|gif|webp|woff2?)$).*)",
+    "/((?!_next/static|_next/image|favicon.ico|manifest.json|sw.js|workbox-|icons/|assets/|painel\\.html|instalar\\.html|comprovante\\.html|comprovante2\\.html|baixar\\.html|v(?:/|$)|api/og|.*\\.(?:svg|png|jpg|jpeg|gif|webp|ico|txt|xml|woff2?|ttf|exe)$).*)",
   ],
 };
